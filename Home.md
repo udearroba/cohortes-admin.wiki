@@ -61,6 +61,8 @@ CREATE TABLE IF NOT EXISTS `grabacion` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `ocurrenciaId` INT(11) NOT NULL,
   `idexterno` VARCHAR(45) NOT NULL,
+  `playurl` VARCHAR(45) NOT NULL,
+  `duracion` INT(11) NULL,
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_grabacion_ocurrencia1`
     FOREIGN KEY (`ocurrenciaId`)
@@ -81,6 +83,7 @@ CREATE TABLE IF NOT EXISTS `archivo` (
   `formato` VARCHAR(45) NOT NULL,
   `grabacionId` INT(11) NOT NULL,
   `url` VARCHAR(45) NOT NULL,
+  `pesobyte` BIGINT UNSIGNED NULL,
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_archivo_grabacion1`
     FOREIGN KEY (`grabacionId`)
@@ -268,3 +271,4 @@ SET SQL_MODE=@OLD_SQL_MODE;
 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 ```
+
