@@ -311,7 +311,7 @@ VALUES
 	'playurl3','3');
 
 
-INSERT INTO `cohortes`.`archivo` (`idexterno`, `formato`, `grabacionId`, `url`, `peso`)
+INSERT INTO `cohortes`.`archivo` (`idexterno`, `formato`, `grabacionId`, `url`, `pesobyte`)
 VALUES
 ('idexterno1', 'formato1',
 	(SELECT id FROM grabacion WHERE idexterno = 'idexterno1'),
