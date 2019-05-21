@@ -12,11 +12,11 @@ SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,N
 -- -----------------------------------------------------
 
 -- -----------------------------------------------------
--- Table `reunionvideoconferencia`
+-- Table `Reunionvideoconferencia`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `reunionvideoconferencia` ;
+DROP TABLE IF EXISTS `Reunionvideoconferencia` ;
 
-CREATE TABLE IF NOT EXISTS `reunionvideoconferencia` (
+CREATE TABLE IF NOT EXISTS `Reunionvideoconferencia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `uuid` VARCHAR(45) NOT NULL,
   `idsistemaexterno` VARCHAR(45) NOT NULL,
@@ -32,32 +32,32 @@ DEFAULT CHARACTER SET = utf8;
 
 
 -- -----------------------------------------------------
--- Table `ocurrencia`
+-- Table `Ocurrencia`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `ocurrencia` ;
+DROP TABLE IF EXISTS `Ocurrencia` ;
 
-CREATE TABLE IF NOT EXISTS `ocurrencia` (
+CREATE TABLE IF NOT EXISTS `Ocurrencia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `idexterno` VARCHAR(45) NOT NULL,
   `starttime` VARCHAR(45) NOT NULL,
   `duracion` INT(11) NOT NULL,
   `status` VARCHAR(45) NOT NULL,
-  `reunionvideoconferenciaId` INT(11) NOT NULL,
+  `ReunionvideoconferenciaId` INT(11) NOT NULL,
   PRIMARY KEY (`id`),
-  CONSTRAINT `fk_ocurrencia_reunionvideoconferencia1`
-    FOREIGN KEY (`reunionvideoconferenciaId`)
-    REFERENCES `reunionvideoconferencia` (`id`))
+  CONSTRAINT `fk_ocurrencia_Reunionvideoconferencia1`
+    FOREIGN KEY (`ReunionvideoconferenciaId`)
+    REFERENCES `Reunionvideoconferencia` (`id`))
 ENGINE = InnoDB
 AUTO_INCREMENT = 16
 DEFAULT CHARACTER SET = utf8;
 
 
 -- -----------------------------------------------------
--- Table `grabacion`
+-- Table `Grabacion`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `grabacion` ;
+DROP TABLE IF EXISTS `Grabacion` ;
 
-CREATE TABLE IF NOT EXISTS `grabacion` (
+CREATE TABLE IF NOT EXISTS `Grabacion` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `ocurrenciaId` INT(11) NOT NULL,
   `idexterno` VARCHAR(45) NOT NULL,
@@ -66,39 +66,39 @@ CREATE TABLE IF NOT EXISTS `grabacion` (
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_grabacion_ocurrencia1`
     FOREIGN KEY (`ocurrenciaId`)
-    REFERENCES `ocurrencia` (`id`))
+    REFERENCES `Ocurrencia` (`id`))
 ENGINE = InnoDB
 AUTO_INCREMENT = 7
 DEFAULT CHARACTER SET = utf8;
 
 
 -- -----------------------------------------------------
--- Table `archivo`
+-- Table `Archivo`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `archivo` ;
+DROP TABLE IF EXISTS `Archivo` ;
 
-CREATE TABLE IF NOT EXISTS `archivo` (
+CREATE TABLE IF NOT EXISTS `Archivo` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `idexterno` VARCHAR(45) NOT NULL,
   `formato` VARCHAR(45) NOT NULL,
   `grabacionId` INT(11) NOT NULL,
   `url` VARCHAR(45) NOT NULL,
-  `pesobyte` BIGINT UNSIGNED NULL,
+  `pesobyte` BIGINT UNSIGNED NULL COMMENT 'En segundos',
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_archivo_grabacion1`
     FOREIGN KEY (`grabacionId`)
-    REFERENCES `grabacion` (`id`))
+    REFERENCES `Grabacion` (`id`))
 ENGINE = InnoDB
 AUTO_INCREMENT = 5
 DEFAULT CHARACTER SET = utf8;
 
 
 -- -----------------------------------------------------
--- Table `contacto`
+-- Table `Contacto`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `contacto` ;
+DROP TABLE IF EXISTS `Contacto` ;
 
-CREATE TABLE IF NOT EXISTS `contacto` (
+CREATE TABLE IF NOT EXISTS `Contacto` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `email1` VARCHAR(45) NOT NULL,
   `email2` VARCHAR(45) NULL DEFAULT NULL,
@@ -108,15 +108,15 @@ CREATE TABLE IF NOT EXISTS `contacto` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
-CREATE UNIQUE INDEX `email` ON `contacto` (`email1` ASC) VISIBLE;
+CREATE UNIQUE INDEX `email` ON `Contacto` (`email1` ASC) VISIBLE;
 
 
 -- -----------------------------------------------------
--- Table `cohorte`
+-- Table `Cohorte`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `cohorte` ;
+DROP TABLE IF EXISTS `Cohorte` ;
 
-CREATE TABLE IF NOT EXISTS `cohorte` (
+CREATE TABLE IF NOT EXISTS `Cohorte` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(45) NOT NULL COMMENT 'Un nombre para la cohorte, ejemplos\\nPregrados Virtuales Ingeniera\\nArchivistica\\n',
   `codigo` VARCHAR(10) NOT NULL COMMENT 'Un identificador corto, sin espacios para identificar la cohorte.\\nEjemplo\\n20191',
@@ -127,17 +127,17 @@ CREATE TABLE IF NOT EXISTS `cohorte` (
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_cohorte_contactos`
     FOREIGN KEY (`coordinadoracademicoId`)
-    REFERENCES `contacto` (`id`))
+    REFERENCES `Contacto` (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
 
 -- -----------------------------------------------------
--- Table `cursocohorte`
+-- Table `Cursocohorte`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `cursocohorte` ;
+DROP TABLE IF EXISTS `Cursocohorte` ;
 
-CREATE TABLE IF NOT EXISTS `cursocohorte` (
+CREATE TABLE IF NOT EXISTS `Cursocohorte` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(45) NOT NULL,
   `cohorteId` INT(11) NOT NULL,
@@ -147,18 +147,18 @@ CREATE TABLE IF NOT EXISTS `cursocohorte` (
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_cursoscohorte_cohorte1`
     FOREIGN KEY (`cohorteId`)
-    REFERENCES `cohorte` (`id`))
+    REFERENCES `Cohorte` (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8
 COMMENT = 'cursos que pertenecen a la cohorte, esta tabla relaciona las materias y los cursos incluidos para esa cohorte. Además relaciona el id en un sistema externo virtual';
 
 
 -- -----------------------------------------------------
--- Table `materia`
+-- Table `Materia`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `materia` ;
+DROP TABLE IF EXISTS `Materia` ;
 
-CREATE TABLE IF NOT EXISTS `materia` (
+CREATE TABLE IF NOT EXISTS `Materia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `idexterno` VARCHAR(45) NOT NULL COMMENT 'Id del sistema externo es el codigo de la materia en el sistema externo',
   `nombre` VARCHAR(45) NOT NULL,
@@ -166,15 +166,15 @@ CREATE TABLE IF NOT EXISTS `materia` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
-CREATE UNIQUE INDEX `index_idexterno` ON `materia` (`idexterno` ASC) VISIBLE;
+CREATE UNIQUE INDEX `index_idexterno` ON `Materia` (`idexterno` ASC) VISIBLE;
 
 
 -- -----------------------------------------------------
--- Table `cursoprogramado`
+-- Table `Cursoprogramado`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `cursoprogramado` ;
+DROP TABLE IF EXISTS `Cursoprogramado` ;
 
-CREATE TABLE IF NOT EXISTS `cursoprogramado` (
+CREATE TABLE IF NOT EXISTS `Cursoprogramado` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `materiaId` INT(11) NOT NULL,
   `grupo` INT(11) NOT NULL,
@@ -182,20 +182,20 @@ CREATE TABLE IF NOT EXISTS `cursoprogramado` (
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_Cursoprogramado_Cohorte1`
     FOREIGN KEY (`cohorteId`)
-    REFERENCES `cohorte` (`id`),
+    REFERENCES `Cohorte` (`id`),
   CONSTRAINT `fk_cursoprogramado_Materia1`
     FOREIGN KEY (`materiaId`)
-    REFERENCES `materia` (`id`))
+    REFERENCES `Materia` (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
 
 -- -----------------------------------------------------
--- Table `recurrencia`
+-- Table `Recurrencia`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `recurrencia` ;
+DROP TABLE IF EXISTS `Recurrencia` ;
 
-CREATE TABLE IF NOT EXISTS `recurrencia` (
+CREATE TABLE IF NOT EXISTS `Recurrencia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(45) NOT NULL,
   PRIMARY KEY (`id`))
@@ -204,11 +204,11 @@ DEFAULT CHARACTER SET = utf8;
 
 
 -- -----------------------------------------------------
--- Table `horariocurso`
+-- Table `Horariocurso`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `horariocurso` ;
+DROP TABLE IF EXISTS `Horariocurso` ;
 
-CREATE TABLE IF NOT EXISTS `horariocurso` (
+CREATE TABLE IF NOT EXISTS `Horariocurso` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `cursocohorteId` INT(11) NOT NULL,
   `cohorteId` INT(11) NOT NULL,
@@ -230,39 +230,39 @@ CREATE TABLE IF NOT EXISTS `horariocurso` (
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_horariocurso_recurrencia1`
     FOREIGN KEY (`recurrenciaId`)
-    REFERENCES `recurrencia` (`id`),
+    REFERENCES `Recurrencia` (`id`),
   CONSTRAINT `fk_horariocurso_reunionvideoconferencia1`
     FOREIGN KEY (`reunionvideoconferenciaId`)
-    REFERENCES `reunionvideoconferencia` (`id`),
+    REFERENCES `Reunionvideoconferencia` (`id`),
   CONSTRAINT `fk_horarioscurso_cohorte1`
     FOREIGN KEY (`cohorteId`)
-    REFERENCES `cohorte` (`id`),
+    REFERENCES `Cohorte` (`id`),
   CONSTRAINT `fk_horarioscurso_contactos1`
     FOREIGN KEY (`profesor1Id`)
-    REFERENCES `contacto` (`id`),
+    REFERENCES `Contacto` (`id`),
   CONSTRAINT `fk_horarioscurso_cursoscohorte1`
     FOREIGN KEY (`cursocohorteId`)
-    REFERENCES `cursocohorte` (`id`))
+    REFERENCES `Cursocohorte` (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
 
 -- -----------------------------------------------------
--- Table `metacurso`
+-- Table `Metacurso`
 -- -----------------------------------------------------
-DROP TABLE IF EXISTS `metacurso` ;
+DROP TABLE IF EXISTS `Metacurso` ;
 
-CREATE TABLE IF NOT EXISTS `metacurso` (
+CREATE TABLE IF NOT EXISTS `Metacurso` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `cursoscohorteId` INT(11) NOT NULL,
   `cursoprogramadoId` INT(11) NOT NULL,
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_Metacurso_cursoprogramado1`
     FOREIGN KEY (`cursoprogramadoId`)
-    REFERENCES `cursoprogramado` (`id`),
+    REFERENCES `Cursoprogramado` (`id`),
   CONSTRAINT `fk_metacurso_cursoscohorte1`
     FOREIGN KEY (`cursoscohorteId`)
-    REFERENCES `cursocohorte` (`id`))
+    REFERENCES `Cursocohorte` (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
