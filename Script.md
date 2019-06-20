@@ -59,8 +59,8 @@ DROP TABLE IF EXISTS `Grabacion` ;
 CREATE TABLE IF NOT EXISTS `Grabacion` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `ocurrenciaId` INT(11) NOT NULL,
-  `idexterno` VARCHAR(45) NOT NULL,
-  `playurl` VARCHAR(45) NOT NULL,
+  `idexterno` VARCHAR(100) NOT NULL,
+  `playurl` VARCHAR(512) NOT NULL,
   `duracion` INT(11) NULL,
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_grabacion_ocurrencia1`
@@ -78,7 +78,7 @@ DROP TABLE IF EXISTS `Archivo` ;
 
 CREATE TABLE IF NOT EXISTS `Archivo` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `idexterno` VARCHAR(45) NOT NULL,
+  `idexterno` VARCHAR(100) NOT NULL,
   `formato` VARCHAR(45) NOT NULL,
   `grabacionId` INT(11) NOT NULL,
   `url` VARCHAR(45) NOT NULL,
