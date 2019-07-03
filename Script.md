@@ -18,7 +18,7 @@ DROP TABLE IF EXISTS `Reunionvideoconferencia` ;
 CREATE TABLE IF NOT EXISTS `Reunionvideoconferencia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `uuid` VARCHAR(45) NOT NULL,
-  `idsistemaexterno` VARCHAR(45) NOT NULL,
+  `idsistemaexterno` VARCHAR(100) NOT NULL,
   `urljoin` VARCHAR(100) NOT NULL,
   `urlstart` VARCHAR(100) NOT NULL,
   `hostid` VARCHAR(45) NOT NULL,
@@ -37,9 +37,9 @@ DROP TABLE IF EXISTS `Ocurrencia` ;
 
 CREATE TABLE IF NOT EXISTS `Ocurrencia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `idexterno` VARCHAR(45) NOT NULL,
+  `idexterno` VARCHAR(100) NOT NULL,
   `starttime` VARCHAR(45) NOT NULL,
-  `duracion` INT(11) NOT NULL,
+  `duracion` INT(11) NOT NULL COMMENT 'En segundos',
   `status` VARCHAR(45) NOT NULL,
   `ReunionvideoconferenciaId` INT(11) NOT NULL,
   PRIMARY KEY (`id`),
@@ -81,8 +81,8 @@ CREATE TABLE IF NOT EXISTS `Archivo` (
   `idexterno` VARCHAR(100) NOT NULL,
   `formato` VARCHAR(45) NOT NULL,
   `grabacionId` INT(11) NOT NULL,
-  `url` VARCHAR(45) NOT NULL,
-  `pesobyte` BIGINT UNSIGNED NULL COMMENT 'En segundos',
+  `url` VARCHAR(512) NOT NULL,
+  `pesobyte` BIGINT UNSIGNED NULL COMMENT 'En bytes',
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_archivo_grabacion1`
     FOREIGN KEY (`grabacionId`)
