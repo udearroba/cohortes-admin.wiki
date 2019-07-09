@@ -19,11 +19,11 @@ CREATE TABLE IF NOT EXISTS `Reunionvideoconferencia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `uuid` VARCHAR(45) NOT NULL,
   `idsistemaexterno` VARCHAR(100) NOT NULL,
-  `urljoin` VARCHAR(100) NOT NULL,
-  `urlstart` VARCHAR(100) NOT NULL,
+  `urljoin` VARCHAR(512) NOT NULL,
+  `urlstart` VARCHAR(512) NOT NULL,
   `hostid` VARCHAR(45) NOT NULL,
   `createdat` VARCHAR(45) NULL DEFAULT NULL,
-  `nombre` VARCHAR(45) NOT NULL,
+  `nombre` VARCHAR(128) NOT NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
 AUTO_INCREMENT = 11
