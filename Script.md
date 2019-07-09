@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS `Reunionvideoconferencia` (
   `urljoin` VARCHAR(512) NOT NULL,
   `urlstart` VARCHAR(512) NOT NULL,
   `hostid` VARCHAR(45) NOT NULL,
-  `createdat` VARCHAR(45) NULL DEFAULT NULL,
+  `createdat` DATETIME NULL DEFAULT NULL,
   `nombre` VARCHAR(128) NOT NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
@@ -38,7 +38,7 @@ DROP TABLE IF EXISTS `Ocurrencia` ;
 CREATE TABLE IF NOT EXISTS `Ocurrencia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `idexterno` VARCHAR(100) NOT NULL,
-  `starttime` VARCHAR(45) NOT NULL,
+  `starttime` DATETIME NOT NULL,
   `duracion` INT(11) NOT NULL COMMENT 'En segundos',
   `status` VARCHAR(45) NOT NULL,
   `ReunionvideoconferenciaId` INT(11) NOT NULL,
