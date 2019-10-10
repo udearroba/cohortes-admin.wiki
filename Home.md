@@ -1,1 +1,1 @@
-En esta Wiki se encuentran scripts útiles para la creación del esquema en la base de datos MySQL.
+En esta Wiki se encuentran scripts útiles para la creación del esquema en la base de datos MariaDB (anteriormente MySQL).
