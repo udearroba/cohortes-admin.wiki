@@ -1,3 +1,4 @@
+### Cambio a unixtime y cambio de nombre a _createdate_
 Para corregir el error [#72](https://github.com/udearroba/cohortes-admin/issues/72) fue necesario hacer cambios en la base de datos, en la [API con LoobBack](https://github.com/udearroba/cohortes-api) y en este proyecto.
 El siguiente es el script para hacer la modificación en la base de datos:
 
