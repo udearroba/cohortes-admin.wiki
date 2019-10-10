@@ -23,12 +23,12 @@ DROP TABLE IF EXISTS `Reunionvideoconferencia` ;
 
 CREATE TABLE IF NOT EXISTS `Reunionvideoconferencia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
-  `uuid` VARCHAR(45) NOT NULL,
-  `idsistemaexterno` VARCHAR(100) NOT NULL,
-  `urljoin` VARCHAR(512) NOT NULL,
-  `urlstart` VARCHAR(512) NOT NULL,
+  `uuid` VARCHAR(45) NOT NULL UNIQUE,
+  `idsistemaexterno` VARCHAR(100) NOT NULL UNIQUE,
+  `urljoin` VARCHAR(1024) NOT NULL,
+  `urlstart` VARCHAR(1024) NOT NULL,
   `hostid` VARCHAR(45) NOT NULL,
-  `createdat` DATETIME NULL DEFAULT NULL,
+  `createdate` INT(11) UNSIGNED NOT NULL,
   `nombre` VARCHAR(128) NOT NULL,
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
@@ -44,7 +44,7 @@ DROP TABLE IF EXISTS `Ocurrencia` ;
 CREATE TABLE IF NOT EXISTS `Ocurrencia` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `idexterno` VARCHAR(100) NOT NULL,
-  `starttime` DATETIME NOT NULL,
+  `starttime` INT(11) UNSIGNED NOT NULL,
   `duracion` INT(11) NOT NULL COMMENT 'En segundos',
   `status` VARCHAR(45) NOT NULL,
   `ReunionvideoconferenciaId` INT(11) NOT NULL,
@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS `Grabacion` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `ocurrenciaId` INT(11) NOT NULL,
   `idexterno` VARCHAR(100) NOT NULL,
-  `playurl` VARCHAR(512) NOT NULL,
+  `playurl` VARCHAR(1024) NOT NULL,
   `duracion` INT(11) NULL,
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_grabacion_ocurrencia1`
@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS `Archivo` (
   `idexterno` VARCHAR(100) NOT NULL,
   `formato` VARCHAR(45) NOT NULL,
   `grabacionId` INT(11) NOT NULL,
-  `url` VARCHAR(512) NOT NULL,
+  `url` VARCHAR(1024) NOT NULL,
   `pesobyte` BIGINT UNSIGNED NULL COMMENT 'En bytes',
   PRIMARY KEY (`id`),
   CONSTRAINT `fk_archivo_grabacion1`
@@ -113,7 +113,7 @@ CREATE TABLE IF NOT EXISTS `Contacto` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
-CREATE UNIQUE INDEX `email` ON `Contacto` (`email1` ASC) VISIBLE;
+CREATE UNIQUE INDEX `email` ON `Contacto` (`email1` ASC);
 
 
 -- -----------------------------------------------------
@@ -171,7 +171,7 @@ CREATE TABLE IF NOT EXISTS `Materia` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8;
 
-CREATE UNIQUE INDEX `index_idexterno` ON `Materia` (`idexterno` ASC) VISIBLE;
+CREATE UNIQUE INDEX `index_idexterno` ON `Materia` (`idexterno` ASC);
 
 
 -- -----------------------------------------------------
