@@ -28,10 +28,16 @@ Lo que hace el anterior script es permitir guardar las fechas en _Tiempo Unix_, 
 
 ### Adición de índices y cambio en longitud de campos URL
 ```
-ALTER TABLE `reunionvideoconferencia` ADD UNIQUE INDEX `uuid` (`uuid`);
-ALTER TABLE `reunionvideoconferencia` ADD UNIQUE INDEX `idsistemaexterno` (`idsistemaexterno`);
-ALTER TABLE `reunionvideoconferencia` CHANGE COLUMN `urljoin` `urljoin` VARCHAR(1024) NOT NULL AFTER `idsistemaexterno`;
-ALTER TABLE `reunionvideoconferencia` CHANGE COLUMN `urlstart` `urlstart` VARCHAR(1024) NOT NULL AFTER `urljoin`;
-ALTER TABLE `grabacion` CHANGE COLUMN `playurl` `playurl` VARCHAR(1024) NOT NULL AFTER `idexterno`;
-ALTER TABLE `archivo` CHANGE COLUMN `url` `url` VARCHAR(1024) NOT NULL AFTER `grabacionId`;
+ALTER TABLE `Reunionvideoconferencia` ADD UNIQUE INDEX `uuid` (`uuid`);
+ALTER TABLE `Reunionvideoconferencia` ADD UNIQUE INDEX `idsistemaexterno` (`idsistemaexterno`);
+
+ALTER TABLE `Ocurrencia` ADD UNIQUE INDEX `idexterno` (`idexterno`);
+ALTER TABLE `Grabacion` ADD UNIQUE INDEX `idexterno` (`idexterno`);
+ALTER TABLE `Archivo` ADD UNIQUE INDEX `idexterno` (`idexterno`);
+
+
+ALTER TABLE `Reunionvideoconferencia` CHANGE COLUMN `urljoin` `urljoin` VARCHAR(1024) NOT NULL AFTER `idsistemaexterno`;
+ALTER TABLE `Reunionvideoconferencia` CHANGE COLUMN `urlstart` `urlstart` VARCHAR(1024) NOT NULL AFTER `urljoin`;
+ALTER TABLE `Grabacion` CHANGE COLUMN `playurl` `playurl` VARCHAR(1024) NOT NULL AFTER `idexterno`;
+ALTER TABLE `Archivo` CHANGE COLUMN `url` `url` VARCHAR(1024) NOT NULL AFTER `grabacionId`;
 ```
